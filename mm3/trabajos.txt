@@ -1,82 +1,78 @@
-# n (una línea por búsqueda; 80 búsquedas = 20 máquinas x 4 núcleos)
-# ronda 2: n=51-90, dos semillas por n (la tabla de Friedman llega hasta 50)
-51
-52
-53
-54
+# n [inicial] (una línea por búsqueda; 80 búsquedas = 20 máquinas x 4 núcleos)
+# ronda 3: los 19 n de 51-90 donde las dos semillas no coincidieron; 2 desde nuestro mejor + 2 desde cero
+55 iniciales/n55.txt
+55 iniciales/n55.txt
 55
-56
-57
-58
-59
+55
+60 iniciales/n60.txt
+60 iniciales/n60.txt
 60
-61
-62
-63
+60
+64 iniciales/n64.txt
+64 iniciales/n64.txt
 64
+64
+65 iniciales/n65.txt
+65 iniciales/n65.txt
 65
+65
+66 iniciales/n66.txt
+66 iniciales/n66.txt
 66
-67
-68
-69
-70
+66
+71 iniciales/n71.txt
+71 iniciales/n71.txt
 71
+71
+72 iniciales/n72.txt
+72 iniciales/n72.txt
 72
+72
+73 iniciales/n73.txt
+73 iniciales/n73.txt
 73
-74
-75
+73
+76 iniciales/n76.txt
+76 iniciales/n76.txt
 76
+76
+77 iniciales/n77.txt
+77 iniciales/n77.txt
 77
-78
-79
+77
+80 iniciales/n80.txt
+80 iniciales/n80.txt
 80
-81
+80
+82 iniciales/n82.txt
+82 iniciales/n82.txt
 82
+82
+83 iniciales/n83.txt
+83 iniciales/n83.txt
 83
+83
+84 iniciales/n84.txt
+84 iniciales/n84.txt
 84
-85
+84
+86 iniciales/n86.txt
+86 iniciales/n86.txt
 86
+86
+87 iniciales/n87.txt
+87 iniciales/n87.txt
 87
+87
+88 iniciales/n88.txt
+88 iniciales/n88.txt
 88
+88
+89 iniciales/n89.txt
+89 iniciales/n89.txt
 89
+89
+90 iniciales/n90.txt
+90 iniciales/n90.txt
 90
-51
-52
-53
-54
-55
-56
-57
-58
-59
-60
-61
-62
-63
-64
-65
-66
-67
-68
-69
-70
-71
-72
-73
-74
-75
-76
-77
-78
-79
-80
-81
-82
-83
-84
-85
-86
-87
-88
-89
 90

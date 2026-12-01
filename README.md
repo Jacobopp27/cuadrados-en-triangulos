@@ -48,3 +48,7 @@ n puntos en el espacio que minimicen r² = (distancia máxima / distancia mínim
 triángulos isósceles, en la versión de OEIS (tres puntos en línea no cuentan como triángulo;
 con `--degenerado` se usa la versión de AlphaEvolve). Reproduce a(6..9) = 10, 12, 14, 16.
 `isos/lns.py` reconstruye exactamente una región de una solución dada. Flujo: `exacto.yml`.
+
+## Resultados
+
+- [Puntos en el espacio (cociente máx/mín en 3D), n = 51 a 90](resultados/maxmin3/README.md)
