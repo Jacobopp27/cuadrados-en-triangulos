@@ -9,8 +9,9 @@ El número que se compara es r² = (distancia mayor ÷ distancia menor)²; **má
 
 **Lo que hicimos.**
 - n = 15 a 40: igualamos exactamente todos los valores publicados (ninguna mejora).
-- n = 51 a 90: valores nuevos, enviados a Friedman el 1 de diciembre de 2026.
-- Los casos marcados 🔄 son los que se están mejorando ahora en GitHub (ver la pestaña *Actions*).
+- n = 51 a 90: valores nuevos, enviados a Friedman el 1 de diciembre de 2026. Friedman respondió que sus tablas
+  terminan en n = 50 por decisión suya, así que no los publicará; quedan registrados aquí como referencia pública.
+- Los casos marcados 🔄 se estaban mejorando en una última ronda.
 
 En los dibujos, las líneas celestes unen las parejas más cercanas y las rojas las más alejadas.
 
