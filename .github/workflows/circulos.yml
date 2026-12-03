@@ -35,6 +35,8 @@ jobs:
         m: ${{ fromJSON(needs.preparar.outputs.matriz) }}
     steps:
       - uses: actions/checkout@v4
+      - name: Preparar
+        run: pip install --quiet mpmath
       - name: Compilar
         run: cc -O3 -march=native -Wall -o circ/circ circ/circ.c -lm
       - name: Buscar

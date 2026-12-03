@@ -21,26 +21,35 @@ def main():
     tipo, param, n = h['tipo'], h['param'], int(h['n'])
     P = [tuple(F(v) for v in l.split()[:2]) for l in lines[1:] if l.strip()]
     assert len(P) == n, f"leí {len(P)} centros, esperaba {n}"
-    r = float(h['r']); R = F(int(r * 10**15), 10**15)   # truncado hacia abajo
+    r = float(h['r'])
     md2 = min((a[0]-b[0])**2 + (a[1]-b[1])**2 for i, a in enumerate(P) for b in P[i+1:])
-    ok_pairs = md2 >= 4 * R * R
-    if tipo == 'rect':
-        A = F(param); ok_b = all(R <= x <= 1 - R and R <= y <= A - R for x, y in P)
-    elif tipo == 'tri':
-        ok_b = all(x >= R and y >= R and 1 - x - y >= 0 and (1 - x - y)**2 >= 2 * R * R for x, y in P)
-    elif tipo == 'quad':
-        ok_b = all(x >= R and y >= R and R <= 1 and x*x + y*y <= (1 - R)**2 for x, y in P)
-    elif tipo == 'poly':
-        import mpmath; mpmath.mp.dps = 60
-        K = int(param); ap = mpmath.cos(mpmath.pi / K); ok_b = True
-        for k in range(K):
-            th = 2 * mpmath.pi * (k + mpmath.mpf(1) / 2) / K + mpmath.pi / 2
-            c, s = mpmath.cos(th), mpmath.sin(th)
-            for x, y in P:
-                d = ap - (mpmath.mpf(x.numerator) / x.denominator * c + mpmath.mpf(y.numerator) / y.denominator * s)
-                if d < mpmath.mpf(R.numerator) / R.denominator + mpmath.mpf('1e-40'): ok_b = False
-    else:
-        sys.exit("tipo desconocido")
+    def check(R):
+        ok_pairs = md2 >= 4 * R * R
+        if tipo == 'rect':
+            A = F(param); ok_b = all(R <= x <= 1 - R and R <= y <= A - R for x, y in P)
+        elif tipo == 'tri':
+            ok_b = all(x >= R and y >= R and 1 - x - y >= 0 and (1 - x - y)**2 >= 2 * R * R for x, y in P)
+        elif tipo == 'quad':
+            ok_b = all(x >= R and y >= R and R <= 1 and x*x + y*y <= (1 - R)**2 for x, y in P)
+        elif tipo == 'poly':
+            import mpmath; mpmath.mp.dps = 60
+            K = int(param); ap = mpmath.cos(mpmath.pi / K); ok_b = True
+            Rm = mpmath.mpf(R.numerator) / R.denominator
+            for k in range(K):
+                th = 2 * mpmath.pi * (k + mpmath.mpf(1) / 2) / K + mpmath.pi / 2
+                c, s_ = mpmath.cos(th), mpmath.sin(th)
+                for x, y in P:
+                    d = ap - (mpmath.mpf(x.numerator) / x.denominator * c + mpmath.mpf(y.numerator) / y.denominator * s_)
+                    if d < Rm + mpmath.mpf('1e-40'): ok_b = False
+        else:
+            sys.exit("tipo desconocido")
+        return ok_pairs, ok_b
+    # radio truncado a 15 cifras; si el último dígito no alcanza (redondeo binario del
+    # recipiente, p. ej. 0.8 en doble precisión), se baja de a 1e-15 hasta 20 veces
+    for k in range(21):
+        R = F(int(r * 10**15) - k, 10**15)
+        ok_pairs, ok_b = check(R)
+        if ok_pairs and ok_b: break
     print(f"{tipo} {param} n={n}: radio comprobado R = {Decimal(R.numerator) / Decimal(R.denominator)}  "
           f"pares {'OK' if ok_pairs else 'FALLA'}, bordes {'OK' if ok_b else 'FALLA'}")
     if len(sys.argv) > 2 and ok_pairs and ok_b:
