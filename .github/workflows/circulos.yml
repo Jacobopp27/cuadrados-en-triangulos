@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Preparar
-        run: pip install --quiet mpmath
+        run: python3 -m pip install --quiet --break-system-packages mpmath || python3 -m pip install --quiet mpmath
       - name: Compilar
         run: cc -O3 -march=native -Wall -o circ/circ circ/circ.c -lm
       - name: Buscar
