@@ -52,3 +52,14 @@ con `--degenerado` se usa la versión de AlphaEvolve). Reproduce a(6..9) = 10, 1
 ## Resultados
 
 - [Puntos en el espacio (cociente máx/mín en 3D), n = 51 a 90](resultados/maxmin3/README.md)
+
+## Círculos iguales en recipientes (tablas de Packomania)
+
+Tablas de E. Specht: <https://www.packomania.com/>. Se busca el mayor radio con el que
+caben N círculos iguales en un rectángulo 1 × A, un triángulo rectángulo isósceles,
+un cuarto de círculo o un polígono regular.
+
+- `circ/circ.c`: optimizador (radio objetivo creciente + L-BFGS con rejilla de celdas + saltos entre cuencas).
+  Uso: `./circ tipo param N segundos semilla [inicial|-] [récord_r]` (tipo = rect, tri, quad, poly).
+- `circ/verify_circ.py`: comprobación exacta (racionales; 60 cifras para polígonos).
+- `circ/trabajos.txt`, `circ/correr.sh` y `.github/workflows/circulos.yml`: reparto entre 20 máquinas.

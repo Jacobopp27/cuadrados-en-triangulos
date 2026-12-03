@@ -1,0 +1,66 @@
+name: Círculos en recipientes (tablas de Packomania)
+
+on:
+  workflow_dispatch:
+    inputs:
+      semilla_base:
+        description: "Semilla base (cámbiala en cada lanzamiento)"
+        default: "700000"
+      maquinas:
+        description: "Número de máquinas (máx. 20)"
+        default: "20"
+      limite:
+        description: "Minutos de trabajo por máquina (máx. 320)"
+        default: "320"
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    outputs:
+      matriz: ${{ steps.m.outputs.matriz }}
+    steps:
+      - id: m
+        env:
+          M: ${{ inputs.maquinas }}
+        run: echo "matriz=[$(seq -s, 0 $((M - 1)))]" >> "$GITHUB_OUTPUT"
+
+  buscar:
+    needs: preparar
+    name: máquina ${{ matrix.m }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        m: ${{ fromJSON(needs.preparar.outputs.matriz) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        run: cc -O3 -march=native -Wall -o circ/circ circ/circ.c -lm
+      - name: Buscar
+        env:
+          MI: ${{ matrix.m }}
+          M: ${{ inputs.maquinas }}
+          BASE: ${{ inputs.semilla_base }}
+          LIMITE: ${{ inputs.limite }}
+        run: |
+          mkdir -p out && cd out
+          export START=$(date +%s) LIM=$((LIMITE * 60)) BASE MI
+          grep -v '^#' ../circ/trabajos.txt | awk -v m="$MI" -v M="$M" '(NR - 1) % M == m {print NR, $0}' > mios.txt
+          echo "Trabajos de esta máquina: $(wc -l < mios.txt)"
+          tr '\n' '\0' < mios.txt | xargs -0 -P 4 -I{} ../circ/correr.sh "{}"
+      - name: Resumen
+        if: always()
+        run: |
+          cd out
+          echo "## Máquina ${{ matrix.m }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Búsquedas: $(ls *.ver 2>/dev/null | wc -l); sin tiempo: $(cat saltados.txt 2>/dev/null | wc -l)" >> "$GITHUB_STEP_SUMMARY"
+          n=$(grep -l '^MEJORA' *.ver 2>/dev/null | wc -l)
+          echo "### Mejoras verificadas: $n" >> "$GITHUB_STEP_SUMMARY"
+          for f in $(grep -l '^MEJORA' *.ver 2>/dev/null); do echo "- ${f%.ver}: $(grep '^MEJORA' $f)" >> "$GITHUB_STEP_SUMMARY"; done
+          grep -l 'FALLA' *.ver 2>/dev/null | sed 's/^/FALLA en /' >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: circ-m${{ matrix.m }}
+          path: out/
